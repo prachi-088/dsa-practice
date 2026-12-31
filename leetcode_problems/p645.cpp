@@ -7,15 +7,15 @@ using namespace std;
     
     vector <int> ans;
     int n = nums.size();
-    vector <bool> isPresent(n+1,false);
+    vector <bool> isPresent(n+1,false); //n+1 size of array to avoid out of bounds crash
 
     for (int i=0; i<n; i++)
     {
-        if (isPresent[nums[i]]){
-            ans.push_back(nums[i]);
+        if (isPresent[nums[i]]){    // for the element at ith index in nums, that number of index is searched in isPresent vec
+            ans.push_back(nums[i]); // if the value for a particular index is already true then that is "Duplicate"
         }
 
-        isPresent[nums[i]] = true;
+        isPresent[nums[i]] = true; // checklist from false -> true for the searched indices
     }
     for(int i=1; i<isPresent.size(); i++) {
         if(!isPresent[i]) {
@@ -25,7 +25,6 @@ using namespace std;
     }
 
     return ans;
-
     }
 
 int main() {
